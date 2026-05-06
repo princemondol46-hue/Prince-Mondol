@@ -1,0 +1,69 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user balance, stats, and gamification state.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "balance": { "type": "number" },
+        "coins": { "type": "number" },
+        "referralCode": { "type": "string" },
+        "referredBy": { "type": "string" },
+        "tasksCompleted": { "type": "number" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "isBanned": { "type": "boolean" },
+        "xp": { "type": "number" },
+        "level": { "type": "number" },
+        "lastBonusDate": { "type": "string" },
+        "streakDay": { "type": "number" }
+      },
+      "required": ["uid", "name", "email", "balance"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Definition of a micro-task.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "reward": { "type": "number" },
+        "limit": { "type": "number" },
+        "completedCount": { "type": "number" },
+        "category": { "type": "string" },
+        "type": { "type": "string" },
+        "submissionType": { "type": "string" },
+        "isActive": { "type": "boolean" }
+      }
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "A user's attempt at a task.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "taskId": { "type": "string" },
+        "status": { "type": "string" },
+        "textProof": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Task job board"
+    },
+    "/submissions/{subId}": {
+      "schema": "Submission",
+      "description": "Task submissions"
+    },
+    "/withdrawals/{id}": { "schema": "object", "description": "Payment requests" },
+    "/settings/config": { "schema": "object", "description": "App settings" },
+    "/notifications/{id}": { "schema": "object", "description": "Admin notifications" }
+  }
+}
